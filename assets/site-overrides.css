@@ -21,9 +21,36 @@
   color: var(--primary);
 }
 
-.site-header.scrolled button[aria-label="Change language"],
-.site-header.menu-open button[aria-label="Change language"] {
+.site-header.scrolled .site-language-button,
+.site-header.menu-open .site-language-button {
   border-color: color-mix(in oklab, var(--primary) 25%, transparent);
+}
+
+@media (width >= 64rem) {
+  .site-desktop-nav {
+    justify-content: end;
+    gap: clamp(1.2rem, 1.65vw, 2rem);
+  }
+
+  .site-nav-link {
+    display: inline-flex;
+    flex: 0 0 4.3rem;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .site-language-button {
+    flex: 0 0 4.35rem;
+    min-width: 4.35rem;
+  }
+
+  .site-reserve-link {
+    display: inline-flex;
+    flex: 0 0 10.8rem;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+  }
 }
 
 .mobile-menu {

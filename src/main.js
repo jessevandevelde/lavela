@@ -475,7 +475,7 @@ function icon(name, className = "h-5 w-5") {
 
 function header() {
   const desktopLinks = navItems
-    .map((item) => `<a href="${linkFor(item)}" class="text-sm font-medium transition-colors text-white/90 hover:text-white">${item}</a>`)
+    .map((item) => `<a href="${linkFor(item)}" class="site-nav-link text-sm font-medium transition-colors text-white/90 hover:text-white">${item}</a>`)
     .join("");
   const mobileLinks = navItems
     .map((item) => `<a href="${linkFor(item)}">${item}</a>`)
@@ -491,15 +491,15 @@ function header() {
             <div class="text-[10px] uppercase tracking-[0.25em] opacity-70">${restaurant.subtitle}</div>
           </div>
         </a>
-        <nav class="hidden items-center gap-8 lg:flex">
+        <nav class="site-desktop-nav hidden items-center gap-8 lg:flex">
           ${desktopLinks}
-          <button aria-label="Change language" class="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors border-white/40 text-white/90 hover:bg-white/10">
+          <button aria-label="Change language" class="site-language-button flex items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors border-white/40 text-white/90 hover:bg-white/10">
             ${icon("globe", "h-3.5 w-3.5")}<span>EN</span>
           </button>
-          <a href="#reservation" class="rounded-full bg-gradient-sea px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-transform hover:scale-105">Reserve a Table</a>
+          <a href="#reservation" class="site-reserve-link rounded-full bg-gradient-sea px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-transform hover:scale-105">Reserve a Table</a>
         </nav>
         <div class="flex items-center gap-2 lg:hidden">
-          <button aria-label="Change language" class="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors border-white/40 text-white/90 hover:bg-white/10">
+          <button aria-label="Change language" class="site-language-button flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors border-white/40 text-white/90 hover:bg-white/10">
             ${icon("globe", "h-3.5 w-3.5")}<span>EN</span>
           </button>
           <button aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" id="menu-toggle" class="rounded-full p-2 text-white">
