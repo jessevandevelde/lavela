@@ -41,29 +41,24 @@ export const storyCards = [
 
 export const menuItems = [
   {
-    title: "Tapas",
-    text: "Small plates, big flavour - from patatas bravas to jamon iberico.",
+    title: "Appetizers",
+    text: "Salads, carpaccio, fish soup and bread with allioli.",
     image: menuTapasImage
   },
   {
-    title: "Fish",
-    text: "Fresh Mediterranean catch grilled to perfection.",
-    image: null
-  },
-  {
     title: "Meat",
-    text: "Chargrilled steaks and slow-cooked Iberian classics.",
+    text: "Grilled steaks, brochettes, duck, lamb and house favourites.",
     image: menuMeatImage
   },
   {
-    title: "Desserts",
-    text: "Crema catalana, tarta de queso and seasonal fruits.",
-    image: menuDessertImage
+    title: "Fish",
+    text: "Paella, fresh fish, shellfish and Mediterranean seafood dishes.",
+    image: null
   },
   {
-    title: "Wines",
-    text: "A curated cellar of Catalan and Spanish estates.",
-    image: menuWineImage,
+    title: "Tapas",
+    text: "Small plates including patatas bravas, croquettes and gambas.",
+    image: menuDessertImage,
     wide: true
   }
 ];

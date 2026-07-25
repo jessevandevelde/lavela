@@ -50,13 +50,13 @@ const translations = {
     "Five worlds on one table. Every dish designed to be shared, savoured and paired with a glass of something wonderful.": "Vijf werelden op een tafel. Elk gerecht is gemaakt om te delen, van te genieten en te combineren met een mooi glas.",
     Fish: "Vis",
     Meat: "Vlees",
+    Appetizers: "Voorgerechten",
     Desserts: "Desserts",
     Wines: "Wijnen",
     "View Full Menu": "Volledig menu",
     "Our Full Menu": "Ons volledige menu",
     "Sourced daily from local markets and the Roses fishing port.": "Dagelijks ingekocht op lokale markten en in de vissershaven van Roses.",
     "Close full menu": "Volledig menu sluiten",
-    "Chef's Pick": "Keuze van de chef",
     "Reserve a table from menu": "Reserveer een tafel vanuit het menu",
     "Download PDF": "PDF downloaden",
     "Download menu PDF": "Menu-PDF downloaden",
@@ -196,13 +196,13 @@ const translations = {
     "Five worlds on one table. Every dish designed to be shared, savoured and paired with a glass of something wonderful.": "Cinco mundos en una mesa. Cada plato esta pensado para compartir, saborear y acompanar con una buena copa.",
     Fish: "Pescado",
     Meat: "Carne",
+    Appetizers: "Entrantes",
     Desserts: "Postres",
     Wines: "Vinos",
     "View Full Menu": "Carta completa",
     "Our Full Menu": "Nuestra carta completa",
     "Sourced daily from local markets and the Roses fishing port.": "Productos diarios de mercados locales y del puerto pesquero de Roses.",
     "Close full menu": "Cerrar carta completa",
-    "Chef's Pick": "Recomendado",
     "Reserve a table from menu": "Reservar mesa desde la carta",
     "Download PDF": "Descargar PDF",
     "Download menu PDF": "Descargar carta PDF",
@@ -318,98 +318,67 @@ function normalizeLookup(dictionary) {
 translations.NL = normalizeLookup(translations.NL);
 translations.ES = normalizeLookup(translations.ES);
 
-const fullMenuCategories = ["Tapas", "Fish", "Meat", "Desserts", "Wines"];
-const fullMenuItems = [
-  {
-    category: "Tapas",
-    name: "Pan con Tomate",
-    description: "Toasted country bread rubbed with tomato, garlic and olive oil.",
-    price: "€ 5,50"
-  },
-  {
-    category: "Tapas",
-    name: "Patatas Bravas",
-    description: "Crispy potatoes, spicy brava sauce and saffron aioli.",
-    price: "€ 7,00",
-    pick: true
-  },
-  {
-    category: "Tapas",
-    name: "Croquetas de Jamon",
-    description: "Creamy Iberian ham croquettes with citrus mayo.",
-    price: "€ 9,50"
-  },
-  {
-    category: "Tapas",
-    name: "Gambas al Ajillo",
-    description: "Garlic prawns with chilli, parsley and grilled bread.",
-    price: "€ 12,50"
-  },
-  {
-    category: "Tapas",
-    name: "Calamares",
-    description: "Lightly fried squid with lemon and sea salt.",
-    price: "€ 11,00"
-  },
-  {
-    category: "Fish",
-    name: "Grilled Sea Bass",
-    description: "Local sea bass with herbs, lemon and olive oil.",
-    price: "€ 21,50",
-    pick: true
-  },
-  {
-    category: "Fish",
-    name: "Seafood Paella",
-    description: "Classic saffron rice with mussels, prawns and calamari.",
-    price: "€ 19,50"
-  },
-  {
-    category: "Fish",
-    name: "Dorada a la Plancha",
-    description: "Grilled gilt-head bream with market vegetables.",
-    price: "€ 20,00"
-  },
-  {
-    category: "Meat",
-    name: "Entrecote",
-    description: "Chargrilled rib steak with fries and chimichurri.",
-    price: "€ 24,00"
-  },
-  {
-    category: "Meat",
-    name: "Iberian Pork",
-    description: "Slow-cooked pork shoulder with smoked paprika jus.",
-    price: "€ 18,50",
-    pick: true
-  },
-  {
-    category: "Desserts",
-    name: "Crema Catalana",
-    description: "Burnt citrus custard with cinnamon and orange.",
-    price: "€ 7,50",
-    pick: true
-  },
-  {
-    category: "Desserts",
-    name: "Tarta de Queso",
-    description: "Basque-style cheesecake with berry compote.",
-    price: "€ 8,00"
-  },
-  {
-    category: "Wines",
-    name: "House Cava",
-    description: "Bright Catalan sparkling wine, perfect with tapas.",
-    price: "€ 6,00"
-  },
-  {
-    category: "Wines",
-    name: "Roses Blanco",
-    description: "Crisp white wine with citrus and sea breeze notes.",
-    price: "€ 5,50",
-    pick: true
-  }
-];
+const fullMenuCategories = ["Appetizers", "Meat", "Fish", "Tapas"];
+const defaultFullMenuItems = [
+  ["Appetizers", "Mixed Salad", "€ 7,00"],
+  ["Appetizers", "Duck Salad", "€ 14,90"],
+  ["Appetizers", "Burrata Salad", "€ 9,90"],
+  ["Appetizers", "Fish Salad", "€ 11,90"],
+  ["Appetizers", "Goat Cheese Salad", "€ 11,90"],
+  ["Appetizers", "Caesar Salad", "€ 12,90"],
+  ["Appetizers", "Carpaccio", "€ 6,00"],
+  ["Appetizers", "Meat Carpaccio", "€ 11,50"],
+  ["Appetizers", "Fish Carpaccio", "€ 13,00"],
+  ["Appetizers", "Fish Soup", "€ 7,50"],
+  ["Appetizers", "Bread with Allioli", "€ 3,50"],
+  ["Meat", "Lasagna", "€ 11,00"],
+  ["Meat", "Mixed Brochette", "€ 18,90"],
+  ["Meat", "Chicken Brochette", "€ 17,90"],
+  ["Meat", "Hamburger Royal (250 g)", "€ 17,90"],
+  ["Meat", "Bavette", "€ 16,40"],
+  ["Meat", "Entrecôte", "€ 22,40"],
+  ["Meat", "Rib Steak", "€ 25,50"],
+  ["Meat", "Lamb Chop", "€ 18,90"],
+  ["Meat", "Steak Tartare", "€ 22,30"],
+  ["Meat", "Duck Breast", "€ 19,90"],
+  ["Meat", "Tenderloin Rossini (200 g)", "€ 24,90"],
+  ["Meat", "Tenderloin (200 g)", "€ 22,90"],
+  ["Meat", "Schnitzel", "€ 11,90"],
+  ["Meat", "Pork Tenderloin", "€ 15,90"],
+  ["Fish", "Paella Royale", "€ 17,90"],
+  ["Fish", "Fish Brochette", "€ 20,90"],
+  ["Fish", "Mixed Grilled Fish", "€ 27,00"],
+  ["Fish", "Salmon Steak", "€ 16,90"],
+  ["Fish", "Fish Tartare", "€ 23,20"],
+  ["Fish", "Cod", "€ 16,90"],
+  ["Fish", "Zarzuela", "€ 16,90"],
+  ["Fish", "Mussels", "€ 13,90"],
+  ["Fish", "Tuna Steak", "€ 16,60"],
+  ["Fish", "Dorado", "€ 18,90"],
+  ["Fish", "Sole", "€ 22,90"],
+  ["Fish", "Calamari", "€ 16,90"],
+  ["Fish", "Gambas", "€ 19,90"],
+  ["Tapas", "Calamares", "€ 12,50"],
+  ["Tapas", "Chipirones", "€ 13,90"],
+  ["Tapas", "Mushrooms with Allioli", "€ 7,90"],
+  ["Tapas", "Mussels with Allioli", "€ 11,90"],
+  ["Tapas", "Catalan Mussels", "€ 8,70"],
+  ["Tapas", "Patatas Bravas", "€ 4,80"],
+  ["Tapas", "Padrón Peppers", "€ 5,50"],
+  ["Tapas", "Bread with Tomato", "€ 3,80"],
+  ["Tapas", "Mixed Tapas", "€ 16,90"],
+  ["Tapas", "Mixed Cheese", "€ 11,40"],
+  ["Tapas", "Ham Plate", "€ 9,80"],
+  ["Tapas", "Tortilla", "€ 6,50"],
+  ["Tapas", "Clams", "€ 11,90"],
+  ["Tapas", "Large Tapas Platter", "€ 30,00"],
+  ["Tapas", "Gambas", "€ 7,90"],
+  ["Tapas", "Ham Croquettes", "€ 6,90"],
+  ["Tapas", "Cheese Croquettes", "€ 6,90"],
+  ["Tapas", "Chorizo in Wine", "€ 8,50"],
+  ["Tapas", "Chicken Wings", "€ 10,90"]
+].map(([category, name, price]) => ({ category, name, description: "", price }));
+let fullMenuItems = [...defaultFullMenuItems];
 
 function linkFor(label) {
   return `#${label.toLowerCase()}`;
@@ -417,6 +386,7 @@ function linkFor(label) {
 
 function menuCategoryIcon(category) {
   return {
+    Appetizers: "utensils",
     Tapas: "utensils",
     Fish: "fish",
     Meat: "chevronRight",
@@ -428,6 +398,45 @@ function menuCategoryIcon(category) {
 function menuCategoryImage(category) {
   const menuImage = menuItems.find((item) => item.title === category)?.image;
   return menuImage || galleryImages[3][0];
+}
+
+function fullMenuItemImage(item) {
+  return item.image || menuCategoryImage(item.category);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function normalizeFullMenuItem(item) {
+  return {
+    category: item.category || "Appetizers",
+    name: item.name || "",
+    description: item.description || "",
+    price: item.price || "",
+    image: item.image_url || item.image || ""
+  };
+}
+
+async function loadFullMenuItemsFromDatabase() {
+  try {
+    const response = await fetch(`api/menu.php?ts=${Date.now()}`, {
+      cache: "no-store",
+      headers: { Accept: "application/json", "Cache-Control": "no-cache" }
+    });
+    if (!response.ok) throw new Error("Menu API unavailable");
+    const payload = await response.json();
+    if (!Array.isArray(payload.items)) throw new Error("Invalid menu response");
+    fullMenuItems = payload.items.map(normalizeFullMenuItem);
+  } catch (error) {
+    fullMenuItems = [...defaultFullMenuItems];
+  }
 }
 
 function sailLogo() {
@@ -624,7 +633,7 @@ function fullMenuModal() {
       <button type="button" class="full-menu-backdrop" data-full-menu-close aria-label="Close full menu"></button>
       <section class="full-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="full-menu-title">
         <div class="full-menu-hero">
-          <img src="${menuCategoryImage("Tapas")}" alt="Tapas" loading="lazy" data-full-menu-hero-image />
+          <img src="${menuCategoryImage("Appetizers")}" alt="Appetizers" loading="lazy" data-full-menu-hero-image />
           <div class="full-menu-hero-overlay"></div>
           <button type="button" class="full-menu-close" data-full-menu-close aria-label="Close full menu">${icon("x", "h-6 w-6")}</button>
           <div class="full-menu-heading">
@@ -651,7 +660,7 @@ function menu() {
         <div class="mx-auto max-w-2xl text-center">
           <span class="text-xs font-semibold uppercase tracking-[0.35em] text-secondary">The Menu</span>
           <h2 class="mt-4 text-4xl font-bold text-primary sm:text-5xl">Curated with the <span class="italic font-light">Mediterranean</span></h2>
-          <p class="mt-4 text-muted-foreground">Five worlds on one table. Every dish designed to be shared, savoured and paired with a glass of something wonderful.</p>
+          <p class="mt-4 text-muted-foreground">Four menu sections filled with La Vela favourites, from fresh appetizers to seafood, grilled meats and tapas.</p>
         </div>
         <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           ${menuItems.map(menuCard).join("")}
@@ -893,21 +902,27 @@ function attachInteractions() {
     return localStorage.getItem("laVelaLanguage") || "EN";
   }
 
-  function renderFullMenuItems(category = "Tapas") {
+  function renderFullMenuItems(category = "Appetizers") {
     if (!fullMenuList) return;
     const language = currentLanguage();
     fullMenuList.innerHTML = fullMenuItems
       .filter((item) => item.category === category)
-      .map((item) => `
-        <article class="full-menu-item">
-          <div>
-            <h3>${translateString(item.name, language)}</h3>
-            <p>${translateString(item.description, language)}</p>
-            ${item.pick ? `<span>${translateString("Chef's Pick", language)}</span>` : ""}
-          </div>
-          <strong>${item.price}</strong>
-        </article>
-      `)
+      .map((item) => {
+        const itemName = translateString(item.name, language);
+        const itemDescription = translateString(item.description, language);
+        return `
+          <article class="full-menu-item">
+            <img class="full-menu-item-image" src="${escapeHtml(fullMenuItemImage(item))}" alt="${escapeHtml(itemName)}" loading="lazy" />
+            <div class="full-menu-item-copy">
+              <div class="full-menu-item-title">
+                <h3>${escapeHtml(itemName)}</h3>
+                <strong>${escapeHtml(item.price)}</strong>
+              </div>
+              ${itemDescription ? `<p>${escapeHtml(itemDescription)}</p>` : ""}
+            </div>
+          </article>
+        `;
+      })
       .join("");
   }
 
@@ -929,7 +944,11 @@ function attachInteractions() {
     fullMenuModalElement?.classList.toggle("open", open);
     fullMenuModalElement?.setAttribute("aria-hidden", String(!open));
     document.body.classList.toggle("full-menu-is-open", open);
-    if (open) setFullMenuCategory(fullMenuModalElement?.querySelector(".full-menu-tab.active")?.dataset.menuCategory || "Tapas");
+    if (open) {
+      const activeCategory = fullMenuModalElement?.querySelector(".full-menu-tab.active")?.dataset.menuCategory || "Appetizers";
+      setFullMenuCategory(activeCategory);
+      loadFullMenuItemsFromDatabase().then(() => setFullMenuCategory(activeCategory));
+    }
   }
 
   syncHeader();
@@ -938,7 +957,7 @@ function attachInteractions() {
   document.querySelectorAll("#mobile-menu a, a[href^='#']").forEach((link) => link.addEventListener("click", () => setMenu(false)));
   document.querySelectorAll("[data-full-menu-open]").forEach((button) => {
     button.addEventListener("click", () => {
-      setFullMenuCategory(button.dataset.fullMenuOpen || "Tapas");
+      setFullMenuCategory(button.dataset.fullMenuOpen || "Appetizers");
       setFullMenuOpen(true);
     });
   });
@@ -950,6 +969,12 @@ function attachInteractions() {
   });
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setFullMenuOpen(false);
+  });
+  window.addEventListener("focus", () => {
+    loadFullMenuItemsFromDatabase().then(() => {
+      const activeCategory = fullMenuModalElement?.querySelector(".full-menu-tab.active")?.dataset.menuCategory || "Appetizers";
+      setFullMenuCategory(activeCategory);
+    });
   });
   document.querySelectorAll("button").forEach((button) => {
     if (button.textContent.trim() === "View Menu") {
@@ -1027,7 +1052,7 @@ function attachInteractions() {
       if (label) label.textContent = language;
     });
 
-    renderFullMenuItems(fullMenuModalElement?.querySelector(".full-menu-tab.active")?.dataset.menuCategory || "Tapas");
+    renderFullMenuItems(fullMenuModalElement?.querySelector(".full-menu-tab.active")?.dataset.menuCategory || "Appetizers");
   }
 
   rememberOriginalText();
@@ -1040,7 +1065,11 @@ function attachInteractions() {
       setLanguage(nextLanguage);
     });
   });
-  setFullMenuCategory("Tapas");
+  setFullMenuCategory("Appetizers");
+  loadFullMenuItemsFromDatabase().then(() => {
+    const activeCategory = fullMenuModalElement?.querySelector(".full-menu-tab.active")?.dataset.menuCategory || "Appetizers";
+    setFullMenuCategory(activeCategory);
+  });
 }
 
 app.innerHTML = `

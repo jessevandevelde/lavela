@@ -1,5 +1,7 @@
 node_modules/
 dist/
 .vite/
+public/data/*.sqlite
+public/data/*.sqlite-*
 .DS_Store
 Thumbs.db
