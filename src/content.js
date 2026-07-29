@@ -81,11 +81,3 @@ export const openingHours = [
   ["Friday - Saturday", "12:00 - 00:00", "text-secondary"],
   ["Sunday", "12:00 - 22:30", "text-secondary"]
 ];
-
-export const reviews = [
-  {
-    quote: "One of our favourite stops on the Costa Brava. The paella is outstanding and the terrace at sunset is unbeatable.",
-    name: "Sophie van Dijk",
-    source: "Amsterdam, NL · via Google"
-  }
-];

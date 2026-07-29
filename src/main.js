@@ -5,12 +5,11 @@ import {
   navItems,
   openingHours,
   restaurant,
-  reviews,
   storyCards
 } from "./content.js";
 
 const app = document.getElementById("app");
-const languageCodes = ["EN", "NL", "ES"];
+const languageCodes = ["EN", "NL", "ES", "FR"];
 const translations = {
   NL: {
     Home: "Home",
@@ -307,6 +306,226 @@ const translations = {
 };
 const originalText = new WeakMap();
 
+const frenchTranslations = {
+  Home: "Accueil",
+  About: "À propos",
+  Menu: "Carte",
+  Gallery: "Galerie",
+  Reviews: "Avis",
+  Contact: "Contact",
+  "Reserve a Table": "Réserver une table",
+  "Change language": "Changer de langue",
+  "Open menu": "Ouvrir le menu",
+  "Bar Restaurante": "Bar-restaurant",
+  "Roses · Santa Margarita · Costa Brava": "Roses · Santa Margarita · Costa Brava",
+  "Roses - Santa Margarita - Costa Brava": "Roses · Santa Margarita · Costa Brava",
+  "Authentic Mediterranean": "Cuisine méditerranéenne",
+  Dining: "authentique",
+  "Where Spanish soul meets Dutch craftsmanship. Fresh seafood, sun-ripened produce and honest cooking, served with the warmth of the sea.": "Quand l’âme espagnole rencontre le savoir-faire néerlandais. Fruits de mer frais, produits mûris au soleil et cuisine sincère, servis avec toute la chaleur de la Méditerranée.",
+  "View Menu": "Voir la carte",
+  "Scroll ↓": "Défiler ↓",
+  "La Vela terrace overlooking the Mediterranean at sunset": "Terrasse de La Vela avec vue sur la Méditerranée au coucher du soleil",
+  "Our Story": "Notre histoire",
+  "A taste of the sea,": "Un goût de la mer,",
+  "rooted in tradition": "ancré dans la tradition",
+  "Tucked into the lively heart of Santa Margarita in Roses, La Vela is a bar and restaurant where the Mediterranean meets the North Sea. Our kitchen blends Spanish classics - paella, fresh fish, tapas - with subtle Dutch touches inherited from our owners' heritage.": "Au cœur du quartier animé de Santa Margarita à Roses, La Vela est un bar-restaurant où la Méditerranée rencontre la mer du Nord. Notre cuisine associe les classiques espagnols — paella, poisson frais et tapas — à de subtiles touches néerlandaises héritées des origines de nos propriétaires.",
+  "Airy interiors, a breezy terrace and a menu built around local catch and market produce make every visit feel like a small holiday.": "Un intérieur lumineux, une terrasse bercée par la brise et une carte composée de poissons locaux et de produits du marché transforment chaque visite en véritables petites vacances.",
+  "Years serving guests": "Années au service de nos clients",
+  "The La Vela team in front of the restaurant": "L’équipe de La Vela devant le restaurant",
+  Local: "Local",
+  "Catch of the day": "Pêche du jour",
+  Terrace: "Terrasse",
+  "Sea-view seating": "Tables avec vue sur la mer",
+  "Dutch-Spanish": "Néerlandais-espagnol",
+  "Owner-run": "Géré par les propriétaires",
+  "The Menu": "La carte",
+  "Curated with the": "Inspirée par la",
+  Mediterranean: "Méditerranée",
+  "Five worlds on one table. Every dish designed to be shared, savoured and paired with a glass of something wonderful.": "Plusieurs univers réunis autour d’une même table. Chaque plat est conçu pour être partagé, savouré et accompagné d’un excellent verre.",
+  "Four menu sections filled with La Vela favourites, from fresh appetizers to seafood, grilled meats and tapas.": "Quatre rubriques réunissant les incontournables de La Vela : entrées fraîches, poissons et fruits de mer, viandes grillées et tapas.",
+  Fish: "Poissons",
+  Meat: "Viandes",
+  Appetizers: "Entrées",
+  Tapas: "Tapas",
+  Desserts: "Desserts",
+  Wines: "Vins",
+  "Salads, carpaccio, fish soup and bread with allioli.": "Salades, carpaccio, soupe de poisson et pain à l’aïoli.",
+  "Grilled steaks, brochettes, duck, lamb and house favourites.": "Viandes grillées, brochettes, canard, agneau et spécialités de la maison.",
+  "Paella, fresh fish, shellfish and Mediterranean seafood dishes.": "Paella, poissons frais, coquillages et plats méditerranéens aux fruits de mer.",
+  "Small plates including patatas bravas, croquettes and gambas.": "Petites assiettes comprenant patatas bravas, croquettes et gambas.",
+  "View Full Menu": "Voir toute la carte",
+  "Our Full Menu": "Notre carte complète",
+  "Sourced daily from local markets and the Roses fishing port.": "Des produits sélectionnés chaque jour sur les marchés locaux et au port de pêche de Roses.",
+  "Close full menu": "Fermer la carte complète",
+  "Reserve a table from menu": "Réserver une table depuis la carte",
+  "Download PDF": "Télécharger le PDF",
+  "Download menu PDF": "Télécharger la carte en PDF",
+  "Pan con Tomate": "Pain à la tomate",
+  "Toasted country bread rubbed with tomato, garlic and olive oil.": "Pain de campagne grillé frotté à la tomate et à l’ail, avec de l’huile d’olive.",
+  "Patatas Bravas": "Patatas bravas",
+  "Crispy potatoes, spicy brava sauce and saffron aioli.": "Pommes de terre croustillantes, sauce brava relevée et aïoli au safran.",
+  "Croquetas de Jamon": "Croquettes au jambon",
+  "Creamy Iberian ham croquettes with citrus mayo.": "Croquettes fondantes au jambon ibérique et mayonnaise aux agrumes.",
+  "Gambas al Ajillo": "Gambas à l’ail",
+  "Garlic prawns with chilli, parsley and grilled bread.": "Gambas à l’ail avec piment, persil et pain grillé.",
+  Calamares: "Calamars",
+  "Lightly fried squid with lemon and sea salt.": "Calamars légèrement frits avec citron et sel marin.",
+  "Grilled Sea Bass": "Bar grillé",
+  "Local sea bass with herbs, lemon and olive oil.": "Bar local aux herbes, au citron et à l’huile d’olive.",
+  "Seafood Paella": "Paella aux fruits de mer",
+  "Classic saffron rice with mussels, prawns and calamari.": "Riz traditionnel au safran avec moules, gambas et calamars.",
+  "Dorada a la Plancha": "Dorade à la plancha",
+  "Grilled gilt-head bream with market vegetables.": "Dorade grillée accompagnée de légumes du marché.",
+  Entrecote: "Entrecôte",
+  "Chargrilled rib steak with fries and chimichurri.": "Entrecôte grillée au charbon de bois avec frites et chimichurri.",
+  "Iberian Pork": "Porc ibérique",
+  "Slow-cooked pork shoulder with smoked paprika jus.": "Épaule de porc mijotée avec jus au paprika fumé.",
+  "Crema Catalana": "Crème catalane",
+  "Burnt citrus custard with cinnamon and orange.": "Crème aux agrumes caramélisée, parfumée à la cannelle et à l’orange.",
+  "Tarta de Queso": "Tarte au fromage",
+  "Basque-style cheesecake with berry compote.": "Cheesecake basque accompagné d’une compotée de fruits rouges.",
+  "House Cava": "Cava de la maison",
+  "Bright Catalan sparkling wine, perfect with tapas.": "Vin effervescent catalan frais, idéal avec les tapas.",
+  "Roses Blanco": "Roses blanc",
+  "Crisp white wine with citrus and sea breeze notes.": "Vin blanc vif aux notes d’agrumes et d’air marin.",
+  "Small plates, big flavour - from patatas bravas to jamon iberico.": "Petites assiettes, grandes saveurs — des patatas bravas au jambon ibérique.",
+  "Fresh Mediterranean catch grilled to perfection.": "Poissons frais de Méditerranée grillés à la perfection.",
+  "Chargrilled steaks and slow-cooked Iberian classics.": "Viandes grillées au charbon et classiques ibériques mijotés.",
+  "Crema catalana, tarta de queso and seasonal fruits.": "Crème catalane, tarte au fromage et fruits de saison.",
+  "A curated cellar of Catalan and Spanish estates.": "Une sélection soignée de domaines catalans et espagnols.",
+  "Mixed Salad": "Salade composée",
+  "Mixed Salad test": "Salade composée test",
+  "Duck Salad": "Salade de canard",
+  "Burrata Salad": "Salade de burrata",
+  "Fish Salad": "Salade de poisson",
+  "Goat Cheese Salad": "Salade au chèvre",
+  "Caesar Salad": "Salade César",
+  Carpaccio: "Carpaccio",
+  "Meat Carpaccio": "Carpaccio de viande",
+  "Fish Carpaccio": "Carpaccio de poisson",
+  "Fish Soup": "Soupe de poisson",
+  "Bread with Allioli": "Pain à l’aïoli",
+  Lasagna: "Lasagnes",
+  "Mixed Brochette": "Brochette mixte",
+  "Chicken Brochette": "Brochette de poulet",
+  "Hamburger Royal (250 g)": "Hamburger Royal (250 g)",
+  Bavette: "Bavette",
+  "Entrecôte": "Entrecôte",
+  "Rib Steak": "Côte de bœuf",
+  "Lamb Chop": "Côtelette d’agneau",
+  "Steak Tartare": "Steak tartare",
+  "Duck Breast": "Magret de canard",
+  "Tenderloin Rossini (200 g)": "Filet de bœuf Rossini (200 g)",
+  "Tenderloin (200 g)": "Filet de bœuf (200 g)",
+  Schnitzel: "Escalope panée",
+  "Pork Tenderloin": "Filet mignon de porc",
+  "Paella Royale": "Paella royale",
+  "Fish Brochette": "Brochette de poisson",
+  "Mixed Grilled Fish": "Assortiment de poissons grillés",
+  "Salmon Steak": "Pavé de saumon",
+  "Fish Tartare": "Tartare de poisson",
+  Cod: "Cabillaud",
+  Zarzuela: "Zarzuela",
+  Mussels: "Moules",
+  "Tuna Steak": "Steak de thon",
+  Dorado: "Dorade",
+  Sole: "Sole",
+  Calamari: "Calamars",
+  Gambas: "Gambas",
+  Chipirones: "Petits calamars",
+  "Mushrooms with Allioli": "Champignons à l’aïoli",
+  "Mussels with Allioli": "Moules à l’aïoli",
+  "Catalan Mussels": "Moules à la catalane",
+  "Padrón Peppers": "Piments de Padrón",
+  "Bread with Tomato": "Pain à la tomate",
+  "Mixed Tapas": "Assortiment de tapas",
+  "Mixed Cheese": "Assortiment de fromages",
+  "Ham Plate": "Assiette de jambon",
+  Tortilla: "Tortilla",
+  Clams: "Palourdes",
+  "Large Tapas Platter": "Grand plateau de tapas",
+  "Ham Croquettes": "Croquettes au jambon",
+  "Cheese Croquettes": "Croquettes au fromage",
+  "Chorizo in Wine": "Chorizo au vin",
+  "Chicken Wings": "Ailes de poulet",
+  "A glimpse inside": "Un aperçu de",
+  "Grilled steak with fries and salad": "Steak grillé avec frites et salade",
+  "Meatballs in rich tomato sauce": "Boulettes de viande à la sauce tomate",
+  "Dessert served with cream": "Dessert servi avec de la crème",
+  "Fresh seafood platter": "Plateau de fruits de mer frais",
+  "Restaurant terrace and street view": "Terrasse du restaurant et vue sur la rue",
+  "Mediterranean dish close-up": "Gros plan sur un plat méditerranéen",
+  "La Vela dining room": "Salle de restaurant de La Vela",
+  "Wine and tapas": "Vin et tapas",
+  "Finished dessert plate": "Assiette de dessert terminée",
+  Reservations: "Réservations",
+  "Reserve your table by the sea": "Réservez votre table au bord de la mer",
+  "Tell us when you are coming and we will prepare a spot for you on the terrace or inside the dining room.": "Indiquez-nous quand vous venez et nous vous préparerons une table en terrasse ou dans la salle du restaurant.",
+  "Direct line": "Ligne directe",
+  WhatsApp: "WhatsApp",
+  "Call now": "Appeler",
+  "Full name": "Nom complet",
+  Email: "E-mail",
+  Phone: "Téléphone",
+  Guests: "Personnes",
+  Date: "Date",
+  Time: "Heure",
+  Message: "Message",
+  "Special requests, allergies...": "Demandes particulières, allergies…",
+  "Request Reservation": "Demander une réservation",
+  "Opening Hours": "Horaires d’ouverture",
+  "When to visit us": "Quand venir nous voir",
+  Monday: "Lundi",
+  Closed: "Fermé",
+  "Tuesday - Thursday": "Mardi - jeudi",
+  "Friday - Saturday": "Vendredi - samedi",
+  Sunday: "Dimanche",
+  Location: "Localisation",
+  "La Vela location": "Emplacement de La Vela",
+  "Find us in Santa Margarita": "Retrouvez-nous à Santa Margarita",
+  Address: "Adresse",
+  Parking: "Stationnement",
+  "Av. de la Costa Brava, Santa Margarita": "Av. de la Costa Brava, Santa Margarita",
+  "17480 Roses, Girona · Spain": "17480 Roses, Gérone · Espagne",
+  "17480 Roses, Girona - Spain": "17480 Roses, Gérone · Espagne",
+  "Free street parking nearby": "Stationnement gratuit dans la rue à proximité",
+  "Public lot 3 min walk": "Parking public à 3 minutes à pied",
+  "Guest Reviews": "Avis de nos clients",
+  "Loved by locals & travellers": "Apprécié des habitants et des voyageurs",
+  "Recent guest experiences from Google Maps": "Expériences récentes de nos clients sur Google Maps",
+  "Reviews supplied by Google Maps": "Avis fournis par Google Maps",
+  "Read all reviews on Google": "Lire tous les avis sur Google",
+  "Google user": "Utilisateur Google",
+  "Google review": "Avis Google",
+  "out of 5 stars": "sur 5 étoiles",
+  "Translated by Google": "Traduit par Google",
+  "Google Maps review": "Avis Google Maps",
+  "View original": "Voir l’original",
+  "on Google": "sur Google",
+  reviews: "avis",
+  "Google reviews are unavailable.": "Les avis Google ne sont pas disponibles.",
+  "Google reviews are temporarily unavailable.": "Les avis Google sont temporairement indisponibles.",
+  "You can still read every review directly on Google Maps.": "Vous pouvez toujours consulter tous les avis directement sur Google Maps.",
+  "Previous review": "Avis précédent",
+  "Next review": "Avis suivant",
+  "Review 1": "Avis 1",
+  "Review 2": "Avis 2",
+  "Review 3": "Avis 3",
+  "Get in Touch": "Nous contacter",
+  "We'd love to hear from you": "Nous serions ravis de vous lire",
+  "Message us": "Écrivez-nous",
+  Explore: "Découvrir",
+  Hours: "Horaires",
+  Visit: "Nous trouver",
+  "Authentic Mediterranean dining with a Dutch touch, on the Costa Brava.": "Une cuisine méditerranéenne authentique avec une touche néerlandaise, sur la Costa Brava.",
+  "© 2026 La Vela Bar Restaurante. All rights reserved.": "© 2026 La Vela Bar Restaurante. Tous droits réservés.",
+  "Roses · Costa Brava · España": "Roses · Costa Brava · Espagne",
+  "Roses, Girona · Spain": "Roses, Gérone · Espagne",
+  "Roses, Girona - Spain": "Roses, Gérone · Espagne",
+  "Santa Margarita, Roses": "Santa Margarita, Roses",
+  "Thank you. We will confirm your reservation shortly.": "Merci. Nous confirmerons votre réservation très prochainement."
+};
+
 function normalizeText(text) {
   return text.trim().replace(/\s+/g, " ");
 }
@@ -317,6 +536,34 @@ function normalizeLookup(dictionary) {
 
 translations.NL = normalizeLookup(translations.NL);
 translations.ES = normalizeLookup(translations.ES);
+translations.FR = normalizeLookup(frenchTranslations);
+
+function translateString(text, language) {
+  if (language === "EN") return text;
+  return translations[language]?.[normalizeText(text)] || text;
+}
+
+const pageMetadata = {
+  EN: {
+    title: "La Vela Bar Restaurante - Mediterranean Dining in Roses, Spain",
+    description: "La Vela Bar Restaurante in Santa Margarita, Roses - authentic Spanish cuisine with Dutch influences, sea-view terrace, tapas, fresh fish and Mediterranean atmosphere."
+  },
+  FR: {
+    title: "La Vela Bar Restaurante - Cuisine méditerranéenne à Roses, Espagne",
+    description: "La Vela Bar Restaurante à Santa Margarita, Roses : cuisine espagnole authentique aux influences néerlandaises, terrasse avec vue sur la mer, tapas, poisson frais et ambiance méditerranéenne."
+  }
+};
+
+function setPageMetadata(language) {
+  const metadata = pageMetadata[language] || pageMetadata.EN;
+  document.title = metadata.title;
+  document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((element) => {
+    element.setAttribute("content", metadata.description);
+  });
+  document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((element) => {
+    element.setAttribute("content", metadata.title);
+  });
+}
 
 const fullMenuCategories = ["Appetizers", "Meat", "Fish", "Tapas"];
 const defaultFullMenuItems = [
@@ -412,6 +659,15 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#039;"
   })[character]);
+}
+
+function safeExternalUrl(value, fallback = "#") {
+  try {
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" ? url.href : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function normalizeFullMenuItem(item) {
@@ -767,7 +1023,7 @@ function locationAndHours() {
           <span class="text-xs font-semibold uppercase tracking-[0.35em] text-secondary">Location</span>
           <h2 class="mt-4 text-3xl font-bold text-primary sm:text-4xl">Find us in Santa Margarita</h2>
           <div class="mt-8 overflow-hidden rounded-3xl shadow-card">
-            <iframe title="La Vela location" src="https://www.google.com/maps?q=Santa+Margarita+Roses+Girona+Spain&output=embed" class="h-[360px] w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe title="La Vela location" data-google-map src="https://www.google.com/maps?q=Santa+Margarita+Roses+Girona+Spain&output=embed&hl=en" class="h-[360px] w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div class="rounded-2xl bg-sea-foam/60 p-5">
@@ -786,28 +1042,105 @@ function locationAndHours() {
 }
 
 function reviewSection() {
-  const review = reviews[0];
+  const fallbackReviewsUrl = "https://www.google.com/maps/search/?api=1&query=Restaurante%20la%20Vela%2C%20Avinguda%20de%20la%20Platja%2028%2C%2017480%20Roses%2C%20Spain";
   return `
     <section id="reviews" class="bg-sea-foam/50 py-24 lg:py-32">
-      <div class="mx-auto max-w-4xl px-6 text-center">
-        <span class="text-xs font-semibold uppercase tracking-[0.35em] text-secondary">Guest Reviews</span>
-        <h2 class="mt-4 text-4xl font-bold text-primary sm:text-5xl">Loved by locals & travellers</h2>
-        <div class="mt-14 rounded-3xl bg-white p-8 shadow-card sm:p-12">
-          <div class="flex items-center justify-center gap-1 text-accent">${Array.from({ length: 5 }, () => icon("star", "h-5 w-5 fill-current")).join("")}</div>
-          <p class="mt-6 text-lg leading-relaxed text-foreground/80 sm:text-xl">"${review.quote}"</p>
-          <div class="mt-6">
-            <div class="font-semibold text-primary">${review.name}</div>
-            <div class="text-xs uppercase tracking-widest text-muted-foreground">${review.source}</div>
-          </div>
-          <div class="mt-8 flex items-center justify-center gap-3">
-            <button aria-label="Previous review" class="grid h-10 w-10 place-items-center rounded-full bg-sea-foam text-primary hover:bg-secondary hover:text-white transition-colors">${icon("chevronLeft")}</button>
-            <div class="flex items-center gap-2"><button aria-label="Review 1" class="h-1.5 rounded-full transition-all w-8 bg-secondary"></button><button aria-label="Review 2" class="h-1.5 rounded-full transition-all w-1.5 bg-border"></button><button aria-label="Review 3" class="h-1.5 rounded-full transition-all w-1.5 bg-border"></button></div>
-            <button aria-label="Next review" class="grid h-10 w-10 place-items-center rounded-full bg-sea-foam text-primary hover:bg-secondary hover:text-white transition-colors">${icon("chevronRight")}</button>
-          </div>
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.35em] text-secondary">Guest Reviews</span>
+          <h2 class="mt-4 text-4xl font-bold text-primary sm:text-5xl">Loved by locals & travellers</h2>
+          <p class="google-review-summary" data-google-review-summary>Recent guest experiences from Google Maps</p>
+        </div>
+        <div class="google-reviews-grid" data-google-reviews aria-live="polite">
+          ${Array.from({ length: 3 }, () => '<div class="google-review-skeleton" aria-hidden="true"></div>').join("")}
+        </div>
+        <div class="google-reviews-footer">
+          <span class="google-maps-attribution">Reviews supplied by Google Maps</span>
+          <a class="google-all-reviews" data-google-all-reviews href="${fallbackReviewsUrl}" target="_blank" rel="noreferrer">Read all reviews on Google ${icon("chevronRight", "h-4 w-4")}</a>
         </div>
       </div>
     </section>
   `;
+}
+
+function reviewStars(rating) {
+  const roundedRating = Math.round(Math.max(0, Math.min(5, Number(rating) || 0)));
+  return Array.from({ length: 5 }, (_, index) => `
+    <span class="google-review-star ${index < roundedRating ? "active" : ""}">${icon("star", "h-4 w-4 fill-current")}</span>
+  `).join("");
+}
+
+function googleReviewCard(review, language = "en") {
+  const siteLanguage = language.toUpperCase();
+  const translate = (text) => translateString(text, siteLanguage);
+  const rawAuthorName = review.author?.name || "Google user";
+  const authorName = escapeHtml(rawAuthorName === "Google user" ? translate(rawAuthorName) : rawAuthorName);
+  const profileUrl = safeExternalUrl(review.author?.profile_url, "");
+  const photoUrl = safeExternalUrl(review.author?.photo_url, "");
+  const reviewUrl = safeExternalUrl(review.review_url, "");
+  const initials = escapeHtml((review.author?.name || "G").trim().slice(0, 1).toUpperCase());
+  const author = profileUrl
+    ? `<a href="${escapeHtml(profileUrl)}" target="_blank" rel="noreferrer" class="google-review-author-name">${authorName}</a>`
+    : `<span class="google-review-author-name">${authorName}</span>`;
+
+  return `
+    <article class="google-review-card">
+      <div class="google-review-author">
+        ${photoUrl
+          ? `<img src="${escapeHtml(photoUrl)}" alt="" class="google-review-avatar" loading="lazy" referrerpolicy="no-referrer">`
+          : `<span class="google-review-avatar google-review-avatar-fallback">${initials}</span>`}
+        <div class="google-review-author-copy">
+          ${author}
+          <span>${escapeHtml(review.relative_time || translate("Google review"))}</span>
+        </div>
+      </div>
+      <div class="google-review-stars" aria-label="${escapeHtml(review.rating)} ${escapeHtml(translate("out of 5 stars"))}">${reviewStars(review.rating)}</div>
+      <p class="google-review-text">“${escapeHtml(review.text)}”</p>
+      <div class="google-review-meta">
+        ${review.translated ? `<span>${translate("Translated by Google")}</span>` : `<span>${translate("Google Maps review")}</span>`}
+        ${reviewUrl ? `<a href="${escapeHtml(reviewUrl)}" target="_blank" rel="noreferrer">${translate("View original")}</a>` : ""}
+      </div>
+    </article>
+  `;
+}
+
+async function loadGoogleReviews(language = "en") {
+  const siteLanguage = language.toUpperCase();
+  const translate = (text) => translateString(text, siteLanguage);
+  const container = document.querySelector("[data-google-reviews]");
+  const allReviewsLink = document.querySelector("[data-google-all-reviews]");
+  const summary = document.querySelector("[data-google-review-summary]");
+  if (!container) return;
+
+  try {
+    const response = await fetch(`api/reviews.php?language=${encodeURIComponent(language)}&ts=${Date.now()}`, {
+      cache: "no-store",
+      headers: { Accept: "application/json", "Cache-Control": "no-cache" }
+    });
+    const payload = await response.json();
+    const allReviewsUrl = safeExternalUrl(payload.all_reviews_url, "");
+    if (allReviewsLink && allReviewsUrl) allReviewsLink.href = allReviewsUrl;
+    if (!response.ok || !Array.isArray(payload.reviews) || payload.reviews.length === 0) {
+      throw new Error(payload.error || "Google reviews are unavailable.");
+    }
+
+    container.innerHTML = payload.reviews.slice(0, 3).map((review) => googleReviewCard(review, language)).join("");
+    if (summary) {
+      const rating = Number(payload.rating);
+      const count = Number(payload.review_count);
+      const locale = { EN: "en-GB", NL: "nl-NL", ES: "es-ES", FR: "fr-FR" }[siteLanguage] || "en-GB";
+      summary.textContent = Number.isFinite(rating) && Number.isFinite(count)
+        ? `${rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${translate("on Google")} · ${count.toLocaleString(locale)} ${translate("reviews")}`
+        : translate("Recent guest experiences from Google Maps");
+    }
+  } catch {
+    container.innerHTML = `
+      <div class="google-reviews-unavailable">
+        <strong>${translate("Google reviews are temporarily unavailable.")}</strong>
+        <span>${translate("You can still read every review directly on Google Maps.")}</span>
+      </div>
+    `;
+  }
 }
 
 function contact() {
@@ -904,12 +1237,11 @@ function attachInteractions() {
 
   function renderFullMenuItems(category = "Appetizers") {
     if (!fullMenuList) return;
-    const language = currentLanguage();
     fullMenuList.innerHTML = fullMenuItems
       .filter((item) => item.category === category)
       .map((item) => {
-        const itemName = translateString(item.name, language);
-        const itemDescription = translateString(item.description, language);
+        const itemName = item.name;
+        const itemDescription = item.description;
         return `
           <article class="full-menu-item">
             <img class="full-menu-item-image" src="${escapeHtml(fullMenuItemImage(item))}" alt="${escapeHtml(itemName)}" loading="lazy" />
@@ -991,11 +1323,6 @@ function attachInteractions() {
     });
   });
 
-  function translateString(text, language) {
-    if (language === "EN") return text;
-    return translations[language]?.[normalizeText(text)] || text;
-  }
-
   function rememberOriginalText() {
     const walker = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
     let node = walker.nextNode();
@@ -1011,6 +1338,14 @@ function attachInteractions() {
     const dictionary = translations[language] || {};
     localStorage.setItem("laVelaLanguage", language);
     document.documentElement.lang = language.toLowerCase();
+    setPageMetadata(language);
+
+    const googleMap = document.querySelector("[data-google-map]");
+    const mapLanguage = language.toLowerCase();
+    const mapUrl = `https://www.google.com/maps?q=Santa+Margarita+Roses+Girona+Spain&output=embed&hl=${mapLanguage}`;
+    if (googleMap && googleMap.getAttribute("src") !== mapUrl) {
+      googleMap.setAttribute("src", mapUrl);
+    }
 
     const walker = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
     let node = walker.nextNode();
@@ -1053,6 +1388,7 @@ function attachInteractions() {
     });
 
     renderFullMenuItems(fullMenuModalElement?.querySelector(".full-menu-tab.active")?.dataset.menuCategory || "Appetizers");
+    loadGoogleReviews(language.toLowerCase());
   }
 
   rememberOriginalText();

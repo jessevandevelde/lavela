@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+// Copy this file to config.local.php and keep all real secrets out of Git.
+return [
+    'admin_username' => 'admin',
+    // Generate with: php -r "echo password_hash('YOUR_STRONG_PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
+    'admin_password_hash' => 'PASTE_PASSWORD_HASH_HERE',
+    'google_places_api_key' => 'YOUR_GOOGLE_PLACES_API_KEY',
+    // Optional override. The La Vela Place ID is already the project default.
+    'google_places_place_id' => 'ChIJIxzJ3GVhuhIRj9noWfH0LYs',
+];

@@ -3,5 +3,6 @@ dist/
 .vite/
 public/data/*.sqlite
 public/data/*.sqlite-*
+public/api/config.local.php
 .DS_Store
 Thumbs.db

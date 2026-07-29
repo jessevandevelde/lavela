@@ -265,7 +265,7 @@ function admin_image_src(string $imageUrl): string
   <header>
     <div>
       <h1>Edit Full Menu</h1>
-      <div class="muted">Changes appear on the public menu after saving.</div>
+      <div class="muted">Item names and descriptions stay in English on every language version. Categories are translated automatically.</div>
     </div>
     <a href="logout.php">Log out</a>
   </header>
@@ -289,7 +289,7 @@ function admin_image_src(string $imageUrl): string
         <label class="span-2">Category
           <select name="category"><?= category_options($categories, 'Tapas') ?></select>
         </label>
-        <label class="span-4">Name
+        <label class="span-4">Name <span class="muted">(English)</span>
           <input name="name" required>
         </label>
         <label class="span-2">Price
@@ -301,7 +301,7 @@ function admin_image_src(string $imageUrl): string
         <label class="span-2 active-check">
           <input type="checkbox" name="is_active" checked> Active
         </label>
-        <label class="span-8">Description <span class="muted">(optional)</span>
+        <label class="span-8">Description <span class="muted">(English, optional)</span>
           <textarea name="description"></textarea>
         </label>
         <label class="span-4 file-field">Image
@@ -348,7 +348,7 @@ function admin_image_src(string $imageUrl): string
             <label class="span-2">Category
               <select name="category"><?= category_options($categories, $item['category']) ?></select>
             </label>
-            <label class="span-4">Name
+            <label class="span-4">Name <span class="muted">(English)</span>
               <input name="name" value="<?= h($item['name']) ?>" required>
             </label>
             <label class="span-2">Price
@@ -360,7 +360,7 @@ function admin_image_src(string $imageUrl): string
             <label class="span-2 active-check">
               <input type="checkbox" name="is_active" <?= $item['is_active'] ? 'checked' : '' ?>> Active
             </label>
-            <label class="span-8">Description <span class="muted">(optional)</span>
+            <label class="span-8">Description <span class="muted">(English, optional)</span>
               <textarea name="description"><?= h($item['description']) ?></textarea>
             </label>
             <label class="span-4 file-field">Replace image

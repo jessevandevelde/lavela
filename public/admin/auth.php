@@ -9,9 +9,11 @@ function admin_session_start(): void
         return;
     }
 
+    ini_set('session.use_strict_mode', '1');
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
+        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
     ]);
     session_start();
 }
@@ -23,8 +25,14 @@ function h($value): string
 
 function verify_admin_login(string $username, string $password): bool
 {
-    return hash_equals(DEFAULT_ADMIN_USERNAME, $username)
-        && hash_equals(DEFAULT_ADMIN_PASSWORD, $password);
+    if (ADMIN_PASSWORD_HASH === '') {
+        return false;
+    }
+
+    $usernameMatches = hash_equals(ADMIN_USERNAME, $username);
+    $passwordMatches = password_verify($password, ADMIN_PASSWORD_HASH);
+
+    return $usernameMatches && $passwordMatches;
 }
 
 function admin_is_logged_in(): bool
